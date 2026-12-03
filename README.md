@@ -39,8 +39,11 @@ recommended remediation.
 
 ## Report
 
-The full write-up, including screenshots and technical evidence for every
-finding, is here: `Kazeem_Task6_Practical_Assignment_Report.docx`
+**[Read the full report](REPORT.md)**: payloads, Burp request/response evidence,
+root cause, impact and fixes for every finding, with all 22 screenshots inline.
+
+The original submission is kept as
+[`Kazeem_Task6_Practical_Assignment_Report.docx`](Kazeem_Task6_Practical_Assignment_Report.docx).
 
 ## Notes
 
