@@ -26,12 +26,14 @@ tested at any point.
 
 ## What's Covered
 
-| Task | Vulnerability | Key Finding |
-|------|---------------|-------------|
-| 6.1  | SQL Injection | Authentication bypass on the login endpoint via `' OR 1=1--`; manual testing succeeded where sqlmap's automated scan did not |
-| 6.2  | Cross-Site Scripting | Confirmed DOM-based XSS via the search feature; reflected and stored XSS tested for comparison |
-| 6.3  | Broken Access Control / IDOR | Viewed another user's shopping basket by changing a numeric ID (horizontal); found an admin API endpoint with no server-side role check despite a blocked frontend page (vertical) |
-| 6.4  | Command Injection & File Upload | Achieved OS command execution through an unsanitized ping utility; uploaded and executed a PHP file with no server-side validation |
+| Task | Vulnerability | OWASP Top 10 (2021) | Severity | Key finding |
+|------|---------------|---------------------|----------|-------------|
+| 6.1 | SQL injection | A03 Injection | Critical | Authentication bypass on the login endpoint via `' OR 1=1--`; manual testing succeeded where sqlmap's automated scan did not |
+| 6.2 | Cross-site scripting | A03 Injection | Not rated | Confirmed DOM-based XSS via the search feature; stored XSS attempts on reviews and address were correctly encoded |
+| 6.3 | Broken access control / IDOR | A01 Broken Access Control | Not rated | Viewed another user's basket by changing a numeric ID (horizontal); an admin API endpoint had no server-side role check despite a blocked frontend page (vertical) |
+| 6.4 | Command injection and file upload | A03 Injection | Critical | OS command execution through an unsanitised ping utility; a PHP file was uploaded and executed with no server-side validation |
+
+Severity is given only where the report itself rates it.
 
 Each section of the report includes: the payload used, request/response
 evidence captured in Burp Suite, root cause analysis, impact assessment, and
